@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 构建产物与本地笔记
+*.html.old
+notes.json
+notes.md
+
+# 本地演示产物：体积大且含论文内容，不进仓库
+/ConSim-中文精读.html
+/NLA-中文精读-交互版.html
+/ALMANACS-中文精读.html
+
+# 本地案例（含论文原图与全文中译，版权归原作者，不适合公开）
+/paper-close-reading/Almanacs-close/
+
+# 工作区记忆与工具缓存
+/.workbuddy/
