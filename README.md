@@ -39,7 +39,7 @@ Two agent skills that turn a paper into one self-contained HTML reading page: a 
 
 ![中英对照阅读页](docs/screenshots/05-bilingual.png)
 
-经实测，使用 gemini-4-neon high 生成的内容已经不需要微调，使用 ds v4.1-pro 和 glm 5.3 生成的中文语句在某些地方会有一点难以理解。gemini-4-neon生成一份精读版需要约20min。
+经实测，使用 gemini-4-neon high 生成的内容已经不需要微调，使用 ds v4.1-flash 和 glm 5.3 生成的中文语句在某些地方会有一点难以理解。gemini-4-neon生成一份精读版需要约20min。
 
 ### 划线批注（目前只有精读版做了实现）
 
