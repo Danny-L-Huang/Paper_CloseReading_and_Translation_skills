@@ -11,15 +11,21 @@ Two agent skills that turn a paper into one self-contained HTML reading page: a 
 
 > 📄 **源格式**：推荐使用论文的 **HTML 版本**（arXiv 的 `/html/`、`ar5iv.labs.arxiv.org`、distill 系文章）——公式能拿到 TeX 源码、图片能重建交互、段落顺序可靠。只有 PDF 时，agent 会先跟你说明代价（公式可能没有 TeX 源码、图变成位图、双栏排版容易错乱）再问是否继续；确认后由 agent 自行想办法转换，但**成品质感会低于 HTML 源**。
 
+
+
+## 适用人群
+
+需要高效阅读大量文献的中文母语者，尤其是对阅读的论文领域不太熟悉的人。中文将允许你更高效地阅读和理解，精读版通过梳理逻辑抓住文章重点，公式卡片帮助你迅速看懂公式内容。
+
 ## 什么时候用哪个
 
-| | `paper-close-reading` | `paper-bilingual-reader` |
-|---|---|---|
-| 做什么 | 用自己的话**重述**论证链，按原文章节 | 逐块**翻译**，保留英文原文可展开 |
-| 正文 | 中文讲解 + 每节 1–3 处原文摘句 | 中文译文常显，段末「原文 ⇣」 |
-| 公式 | 公式卡：TeX + 穷举记号表 + 白话 + 为什么这样写 | 每个公式下方一个「符号说明」折叠块 |
-| 依赖 | `requests`、`beautifulsoup4` | 仅标准库 |
-| 什么时候选它 | 你想**读懂**这篇论文 | 你想要一份能**对照原文**的译本 |
+|        | `paper-close-reading`         | `paper-bilingual-reader` |
+| ------ | ----------------------------- | ------------------------ |
+| 做什么    | 用自己的话**重述**论证链，按原文章节          | 逐块**翻译**，保留英文原文可展开       |
+| 正文     | 中文讲解 + 每节 1–3 处原文摘句           | 中文译文常显，段末「原文 ⇣」          |
+| 公式     | 公式卡：TeX + 穷举记号表 + 白话 + 为什么这样写 | 每个公式下方一个「符号说明」折叠块        |
+| 依赖     | `requests`、`beautifulsoup4`   | 仅标准库                     |
+| 什么时候选它 | 你想**读懂**这篇论文                  | 你想要一份能**对照原文**的译本        |
 
 精读 ≠ 翻译。需求模糊时先问清是「逐段译文」还是「按章节讲解」——这两者的交付物完全不同。
 
@@ -37,19 +43,20 @@ Two agent skills that turn a paper into one self-contained HTML reading page: a 
 
 ![中英对照阅读页](docs/screenshots/05-bilingual.png)
 
-经实测，使用 gemini-4-neon high 生成的内容已经不需要微调，使用 ds v4.1-pro 和 glm 5.3 生成的中文语句在某些地方会有一点难以理解。
+经实测，使用 gemini-4-neon high 生成的内容已经不需要微调，使用 ds v4.1-pro 和 glm 5.3 生成的中文语句在某些地方会有一点难以理解。gemini-4-neon生成一份精读版需要约20min。
 
 ## 安装
 
 两个 skill 互相独立，但会互相引用（精读遇到翻译请求会转给翻译 skill），建议一起装。
 
 ```bash
-git clone https://github.com/Danny-L-Huang/paper-reading-skills.git
-cp -r paper-reading-skills/paper-close-reading      ~/.workbuddy/skills/
-cp -r paper-reading-skills/paper-bilingual-reader   ~/.workbuddy/skills/
+git clone https://github.com/Danny-L-Huang/Paper_CloseReading_and_Translation_skills.git
+cd Paper_CloseReading_and_Translation_skills
+cp -r paper-close-reading    ~/.workbuddy/skills/
+cp -r paper-bilingual-reader ~/.workbuddy/skills/
 ```
 
-Claude Code 等其它 agent 平台把目标目录换成 `~/.claude/skills/`。若加载报错，删掉两个 `SKILL.md` frontmatter 里的 `agent_created: true` 一行（那是 WorkBuddy 的内部字段，与 `skill_manage` 的增删改有关，其它平台不认）。
+Claude Code 等其它 agent 平台把目标目录换成 `~/.claude/skills/`。
 
 ## 依赖
 
@@ -92,10 +99,6 @@ python scripts/reader_server.py <论文根目录> --port 8765 --open
 - **中英**：所有术语都显示中英文
 
 选择存在 `localStorage`，打印时强制显示中英文。
-
-**这是破坏性变更**：早期版本写的是裸文本「中文（English）」，没有标记，切换按钮对它们无效。若你手上有旧正文，需要按上面的格式补标记。
-
-之所以不自动识别，是因为中文没有词边界——正则猜术语左边界会把「我们用稀疏自编码器」整段吃进去，切到其它模式时会把主语和动词一起藏掉。
 
 ## 已知限制
 
