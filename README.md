@@ -5,13 +5,9 @@
 - `paper-close-reading` —— 把论文做成**中文精读页**：按章节重述论证链、公式卡（TeX + 穷举记号表 + 白话）、术语中英切换、划线与批注。产出分文件版 + 单文件离线版。
 - `paper-bilingual-reader` —— 把论文做成**中英对照阅读页**：中文译文常显、英文原文可展开、原文里的交互组件照原样重建。产出单个离线 HTML。
 
-两者会互相引用——精读遇到「要翻译」的请求会转给翻译 skill，所以建议一起装。
-
 Two agent skills that turn a paper into one self-contained HTML reading page: a Chinese close-reading site, or a bilingual (EN→ZH) side-by-side reader. No CDN, works offline.
 
 > 📄 **源格式**：推荐使用论文的 **HTML 版本**（arXiv 的 `/html/`、`ar5iv.labs.arxiv.org`、distill 系文章）——公式能拿到 TeX 源码、图片能重建交互、段落顺序可靠。只有 PDF 时，agent 会先跟你说明代价（公式可能没有 TeX 源码、图变成位图、双栏排版容易错乱）再问是否继续；确认后由 agent 自行想办法转换，但**成品质感会低于 HTML 源**。
-
-
 
 ## 适用人群
 
