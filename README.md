@@ -11,7 +11,7 @@ Two agent skills that turn a paper into one self-contained HTML reading page: a 
 
 ## 适用人群
 
-需要高效阅读大量文献的中文母语者，尤其是对阅读的论文领域不太熟悉的人。中文将允许你更高效地阅读和理解，精读版通过梳理逻辑抓住文章重点，公式卡片帮助你迅速看懂公式内容。
+需要高效阅读大量文献的中文母语者，尤其是对阅读的论文领域不太熟悉的人。中文将允许你更高效地阅读和理解，精读版通过梳理逻辑抓住文章重点，公式卡片帮助你迅速看懂公式内容。划线批注功能使你能边读边记笔记，并自动保存。
 
 ## 什么时候用哪个
 
@@ -27,7 +27,7 @@ Two agent skills that turn a paper into one self-contained HTML reading page: a 
 
 ## 效果
 
-**精读版**：目录栏 + 章节重述 + 术语标记 + 公式卡，右侧可拉出批注抽屉。
+**精读版**：目录栏 + 章节重述 + 术语标记 + 公式卡，右侧“批注”可查看本篇所有划线和批注。
 
 ![精读版首屏](docs/screenshots/01-close-reading-hero.png)
 
@@ -41,9 +41,19 @@ Two agent skills that turn a paper into one self-contained HTML reading page: a 
 
 经实测，使用 gemini-4-neon high 生成的内容已经不需要微调，使用 ds v4.1-pro 和 glm 5.3 生成的中文语句在某些地方会有一点难以理解。gemini-4-neon生成一份精读版需要约20min。
 
+### 划线批注（目前只有精读版做了实现）
+
+选中任意正文，工具条会浮出来，可以选择划线或批注。**批注自动保存在存在浏览器本地，无需手动保存**（无痕浏览会失效）。
+
+点击顶栏「批注」拉出右侧抽屉：可以按颜色或「有无笔记」筛选，导出 Markdown 笔记、导出 JSON 备份，或者**保存一份带批注的 HTML**——发给别人，打开就能看到你的标记。
+
+想让批注落到磁盘（`notes.json` + `notes.md`），用 `scripts/reader_server.py` 打开页面即可，边读边存。
+
+**iOS / iPadOS**：不要在「文件」App 里直接双击 HTML。那种 `file://` 打开方式下 Safari 对本地存储限制很严，批注很可能存不住（我没有尝试过）。用 `reader_server.py` 在本机起服务，同一 Wi-Fi 下用 Safari 访问 `http://<电脑局域网IP>:8765` 就行。另外两点提前说明：术语的悬停解释在触摸屏上不触发（这是设计如此，关键术语在正文里都有一句解释）；编辑批注时软键盘会占掉屏幕下半部分，建议先写完再收起键盘。
+
 ## 安装
 
-两个 skill 互相独立，但会互相引用（精读遇到翻译请求会转给翻译 skill），建议一起装。
+两个 skill 互相独立，但会互相提及，建议一起装。
 
 ```bash
 git clone https://github.com/Danny-L-Huang/Paper_CloseReading_and_Translation_skills.git
